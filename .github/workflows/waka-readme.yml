@@ -1,17 +1,45 @@
 name: Waka Readme
 
 on:
-  # for manual workflow trigger
   workflow_dispatch:
   schedule:
-    # runs at 12 AM UTC (5:30 AM IST)
+    # Daily at 00:00 UTC (08:00 CST)
     - cron: "0 0 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: waka-readme
+  cancel-in-progress: true
 
 jobs:
   update-readme:
-    name: WakaReadme DevMetrics
+    name: Update WakaTime Stats
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: athul/waka-readme@master # this action name
-        with:
+      - name: Verify WakaTime token secret
+        env:
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+        run: |
+          if [ -z "$WAKATIME_API_KEY" ]; then
+            echo "::error::WAKATIME_API_KEY secret is missing. Create a personal OAuth token at https://wakatime.com/oauth and store it in repository Actions secrets."
+            exit 1
+          fi
+
+      - name: Update WakaTime stats in README
+        uses: athul/waka-readme@master
+        with:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+          SECTION_NAME: waka
+          TIME_RANGE: last_7_days
+          LANG_COUNT: 5
+          SHOW_TITLE: true
+          SHOW_TIME: true
+          SHOW_TOTAL: true
+          SHOW_MASKED_TIME: true
+          TARGET_BRANCH: main
+          TARGET_PATH: README.md
+          COMMIT_MESSAGE: "docs: update WakaTime stats"
