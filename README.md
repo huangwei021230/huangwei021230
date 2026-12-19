@@ -8,14 +8,13 @@
 <!--START_SECTION:waka-->
 
 ```txt
-From: 10 December 2026 - To: 17 December 2026
+From: 11 December 2026 - To: 18 December 2026
 
-Total Time: 16 hrs 11 mins
+Total Time: 14 hrs 2 mins
 
-Other        16 hrs 4 mins         ████████████████████████▓   99.28 %
-Text         5 mins                ░░░░░░░░░░░░░░░░░░░░░░░░░   00.53 %
-TeX          1 min                 ░░░░░░░░░░░░░░░░░░░░░░░░░   00.12 %
-SSH Config   0 secs                ░░░░░░░░░░░░░░░░░░░░░░░░░   00.07 %
+Other        13 hrs 57 mins        ████████████████████████▓   99.31 %
+Text         5 mins                ░░░░░░░░░░░░░░░░░░░░░░░░░   00.62 %
+SSH Config   0 secs                ░░░░░░░░░░░░░░░░░░░░░░░░░   00.08 %
 ```
 
 <!--END_SECTION:waka-->
